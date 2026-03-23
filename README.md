@@ -1,127 +1,113 @@
 # Crop Yield Prediction in Argentina using Machine Learning
 
-## Overview
+## Project Overview
 
-This project explores the use of machine learning techniques to predict agricultural crop yields in Argentina based on structural variables such as sown area, harvested area, crop type, province, and year.
+This project predicts crop yield in Argentina using machine learning models trained on structural agricultural data such as sown area, harvested area, production, crop type, province, and year.
 
-The analysis focuses on key agricultural regions including Buenos Aires, Córdoba, Santa Fe, and Entre Ríos, which are central to Argentina’s cereal production. The goal is to evaluate how well yield can be predicted using historical data and to assess the performance of different regression models.
+The objective is to evaluate how accurately crop yield can be predicted **without using weather or environmental variables**, and to compare the performance of different regression models.
 
 ---
 
 ## Objectives
 
-* Develop and compare multiple regression models to predict crop yield (kg/ha)
-* Evaluate the impact of structural variables on model performance
-* Apply cross-validation to ensure model generalization
-* Optimize model performance through hyperparameter tuning
+- Develop and compare multiple regression models to predict crop yield (kg/ha)
+- Evaluate the impact of structural variables on model performance
+- Apply cross-validation to ensure model generalization
+- Optimize model performance through hyperparameter tuning
 
 ---
 
 ## Dataset
 
-* **Source:** Argentina National Public Data Portal
-* **Dataset:** Agricultural Estimates
-* **Content:**
+- **Source:** Argentina National Public Data Portal  
+- **Dataset:** Agricultural Estimates  
 
-  * Sown area (hectares)
-  * Harvested area (hectares)
-  * Production (tonnes)
-  * Yield (kg/ha)
-  * Crop type, province, and year
+**Features include:**
+- Sown area (hectares)
+- Harvested area (hectares)
+- Production (tonnes)
+- Yield (kg/ha)
+- Crop type, province, and year
 
-The dataset includes multiple crops across 23 provinces and over 50 agricultural cycles.
+The dataset contains multiple crops across **23 provinces** and over **50 agricultural cycles**.
 
 ---
 
 ## Methodology
 
 ### Data Preparation
-
-* Removed irrelevant and redundant columns
-* Translated and standardized feature names
-* Handled missing values and incorrect data types
-* Filtered dataset to selected provinces and crops
-* Removed zero and duplicate values
-* Converted categorical variables using one-hot encoding
+- Removed irrelevant and redundant columns
+- Translated and standardized feature names
+- Handled missing values and incorrect data types
+- Filtered dataset to selected provinces and crops
+- Removed zero and duplicate values
 
 ### Feature Engineering
+- Extracted year from crop cycles
+- Applied one-hot encoding to categorical variables
 
-* Extracted year from crop cycles
-* Created a clean and structured dataset for modeling
-
-### Modeling Approach
-
+### Modeling
 The following regression models were implemented:
-
-* Linear Regression
-* Decision Tree
-* Random Forest
-* Support Vector Regression (SVR)
+- Linear Regression
+- Decision Tree
+- Random Forest
+- Support Vector Regression (SVR)
 
 ### Preprocessing
-
-* Applied **RobustScaler** to handle outliers effectively
-* Used **cross-validation (k-fold)** for reliable evaluation
+- Applied **RobustScaler** to handle outliers
+- Used **k-fold cross-validation** for reliable evaluation
 
 ### Hyperparameter Tuning
-
-* Performed **GridSearchCV** to optimize model performance
+- Performed **GridSearchCV** to optimize model performance
 
 ---
 
 ## Evaluation Metrics
 
-* R² (coefficient of determination)
-* Mean Absolute Error (MAE)
-* Root Mean Squared Error (RMSE)
+- R² (coefficient of determination)
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
 
 ---
 
-## Results
+## Key Results
 
-* **Random Forest** achieved the best performance:
+- Best model: **Random Forest**
+- R²: **0.91**
+- MAE: **434.86**
+- RMSE: **633.73**
 
-  * R² ≈ 0.91
-  * Lowest prediction error across metrics
-* Decision Tree showed good performance but risk of overfitting
-* Linear Regression captured general trends but failed with non-linear relationships
-* SVR consistently underperformed
+Random Forest outperformed all other models, showing strong predictive performance and good generalization capability.
 
 ---
 
 ## Key Takeaways
 
-* Ensemble models like Random Forest are highly effective for structured agricultural data
-* Structural variables alone can provide strong predictive power
-* Cross-validation is essential to ensure model robustness
-* Including additional variables (e.g., weather, soil conditions) could significantly improve performance
+- Ensemble models like **Random Forest** perform strongly on structured agricultural data
+- Structural variables alone can provide significant predictive power
+- Cross-validation is essential to ensure model robustness
+- Model performance could be further improved by incorporating weather and environmental data
 
 ---
 
 ## Limitations
 
-* The model does not include meteorological or environmental variables
-* Results reflect patterns within the available dataset rather than full real-world complexity
+- The model does not include meteorological or environmental variables
+- Results reflect patterns within the dataset rather than full real-world complexity
 
 ---
 
 ## Tools & Technologies
 
-* Python
-* Pandas, NumPy
-* Scikit-learn
-* Matplotlib
+- Python
+- Pandas, NumPy
+- Scikit-learn
+- Matplotlib
 
 ---
 
-## Future Work
+## How to Run
 
-* Incorporate weather and soil data
-* Explore advanced models (e.g., Gradient Boosting, Neural Networks)
-* Deploy model as an API or dashboard
-
----
-
-## AI Usage Disclosure
-
-This project used ChatGPT (OpenAI) to assist with code review and writing refinement. All analysis, modeling, and interpretation were conducted by the author.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/estefania-rodriguez-ml/crop-yield-prediction-argentina.git
